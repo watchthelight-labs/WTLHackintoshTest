@@ -81,6 +81,23 @@ def zero(rx, what):
     return f
 
 
+def rc_ok(check):
+    """A find that failed says nothing about the files: Error, never a clean Pass."""
+    def f(rc, out):
+        if rc != 0:
+            return "Error", "", f"command failed (rc {rc}): " + " ".join(out.split())[:160]
+        return check(rc, out)
+    return f
+
+
+def none_listed(what):
+    """One file name per line: no names = Pass, any name = Fail. Counts lines, not characters."""
+    def f(rc, out):
+        n = len([x for x in out.splitlines() if x.strip()])
+        return ("Pass" if n == 0 else "Fail"), f"{n} {what}", ""
+    return rc_ok(f)
+
+
 def nt(id_, area, feature, status, note, passes="AB"):
     return dict(id=id_, area=area, feature=feature, kind="nt", status=status, note=note, passes=passes)
 
@@ -104,7 +121,13 @@ def a(id_, area, feature, cmd, check=None, kind="auto", needs=(), timeout=120, n
 NOEQ = "Not tested (no equipment)"
 RISKY = "Not tested (risky)"
 BOOT = "$(sysctl -n kern.boottime | sed -E 's/^\\{ sec = ([0-9]+),.*/\\1/')"
+DATEFMT = '"+%Y-%m-%d %H:%M:%S"'  # a date string for find -newermt, local time, read by macOS and GNU find
+GET_BOOT = f'B={BOOT}; [ -n "$B" ] || exit 2; '  # no boot time: stop, do not look at every report
+SINCE_BOOT = f'-newermt "$(date -r $B {DATEFMT})"'
 REPORTS = "/Library/Logs/DiagnosticReports $HOME/Library/Logs/DiagnosticReports"
+REPORT_DIRS = f"$(ls -d {REPORTS} 2>/dev/null)"  # the user folder only exists after a first report; find fails on a missing path
+# Intel macOS writes Kernel-<date>.panic, Apple silicon panic-full-<date>.ips
+PANICS = "\\( -name '*.panic' -o -name 'panic*' \\)"
 
 PROBES = [
     # 14 first half: the baseline the end of the pass is compared with
@@ -127,17 +150,17 @@ PROBES = [
       has(r"Current FB at (0x[0-9A-Fa-f]+)"), kind="info", req="${FT_OCLOG_DIR:-/Volumes/EFI}",
       note="mount the EFI partition first or set FT_OCLOG_DIR; the address is in the BAR of the GPU driving the panel"),
     a("plat.panics", "platform", "Kernel panics since boot",
-      f"find /Library/Logs/DiagnosticReports -name 'panic*' -newermt @{BOOT} 2>/dev/null", zero(r"\S", "panic reports")),
+      f"{GET_BOOT}find /Library/Logs/DiagnosticReports {PANICS} {SINCE_BOOT}", none_listed("panic reports")),
     a("plat.crashes", "platform", "Crash reports since boot",
-      f"find {REPORTS} -name '*.ips' -newermt @{BOOT} 2>/dev/null | xargs -n1 basename 2>/dev/null",
-      lambda rc, out: (("Pass" if not out.strip() else "Degraded"), f"{len(out.split())} reports",
-                       ", ".join(sorted({re.sub(r'[-_]\d{4}-.*', '', x) for x in out.split()}))[:200])),
+      f"{GET_BOOT}find {REPORT_DIRS} -name '*.ips' {SINCE_BOOT} -exec basename {{}} \\;",
+      rc_ok(lambda rc, out: (("Pass" if not out.strip() else "Degraded"), f"{len(out.split())} reports",
+                             ", ".join(sorted({re.sub(r'[-_]\d{4}-.*', '', x) for x in out.split()}))[:200]))),
     a("plat.stalls", "platform", "Shutdown stalls today",
       "find /Library/Logs/DiagnosticReports -name 'shutdown_stall*' -newermt \"$(date +%Y-%m-%d)\" 2>/dev/null",
       lambda rc, out: (("Pass" if not out.strip() else "Degraded"), f"{len(out.split())} today", "")),
     a("plat.corecapture", "platform", "corecapture panics (Wi-Fi capture path), this boot",
-      f"find /Library/Logs/DiagnosticReports -name 'panic*' -newermt @{BOOT} -exec grep -l corecapture {{}} + 2>/dev/null",
-      zero(r"\S", "this boot"), note="Wi-Fi drivers that crash in the capture path show up here"),
+      f"{GET_BOOT}find /Library/Logs/DiagnosticReports {PANICS} {SINCE_BOOT} -exec grep -q corecapture {{}} \\; -print",
+      none_listed("this boot"), note="Wi-Fi drivers that crash in the capture path show up here"),
 
     # 2 GPU and Metal
     a("gpu.profile", "gpu", "GPU seen by macOS, Metal support", "system_profiler SPDisplaysDataType",
@@ -378,10 +401,10 @@ PROBES = [
 
     # 14 Reliability snapshot (end)
     a("rel.end", "rel", "Pass end: WindowServer PID unchanged, no new crash reports",
-      f"echo start $(cat $FT_OD/.ws_pid) now $(pgrep -x WindowServer | head -1); "
-      f"find {REPORTS} -name '*.ips' -newermt @$(cat $FT_OD/.t0) 2>/dev/null | xargs -n1 basename 2>/dev/null",
-      lambda rc, out: (lambda m, new: (("Pass" if m and m.group(1) == m.group(2) and not new else "Fail"),
+      f"T0=$(cat $FT_OD/.t0) && [ -n \"$T0\" ] || exit 2; echo start $(cat $FT_OD/.ws_pid) now $(pgrep -x WindowServer | head -1); "
+      f"find {REPORT_DIRS} -name '*.ips' -newermt \"$(date -r $T0 {DATEFMT})\" -exec basename {{}} \\;",
+      rc_ok(lambda rc, out: (lambda m, new: (("Pass" if m and m.group(1) == m.group(2) and not new else "Fail"),
                                        f"WS {'same' if m and m.group(1) == m.group(2) else 'RESTARTED'}, {len(new)} new reports",
                                        ", ".join(new)[:200]))(
-          re.search(r"start (\d+) now (\d+)", out), [x for x in out.split("\n")[1:] if x.strip() and not x.startswith("[")])),
+          re.search(r"start (\d+) now (\d+)", out), [x for x in out.split("\n")[1:] if x.strip() and not x.startswith("[")]))),
 ]

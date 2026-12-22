@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `plat.panics` and `plat.corecapture` could not fail. They looked for `panic*`, but Intel macOS names the files `Kernel-<date>.panic`; the exit status of `find` was thrown away; and the value counted characters. They now match both `*.panic` and `panic*`, take the boot time as a date string, count file names, and report Error when `find` fails. `plat.crashes` and `rel.end` get the same exit status check and no longer fail when the user's `DiagnosticReports` folder does not exist. Run against fixture folders under bash; not run on a Mac. Tests in `tests/test_probes_files.py`.
 - `guided`: the cleanup command of an item (closing the app that `prep` opened) runs in a `finally`, so Ctrl-C or an error in the dialog no longer leaves it open. Test in `tests/test_ft_guided.py`.
 - A probe that runs into its timeout, or is stopped with Ctrl-C, takes everything it started with it: the shell now runs in its own process group, gets TERM (so that a `trap` can clean up) and then KILL. Before, only the shell died, and the `yes` loads of `pwr.cpu` kept every core busy. Not run on a Mac (tested with bash). Test in `tests/test_ft_sh.py`.
 - `FT_PW` is passed only to the probe commands that run `SUDO`. Before, every probe saw it, including the scripts and programs built from the nvidia-macos-driver checkout. Test in `tests/test_ft_sh.py`; `bash tests/run.sh` runs all tests (no Mac needed).
