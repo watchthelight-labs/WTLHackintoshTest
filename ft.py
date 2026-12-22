@@ -216,17 +216,19 @@ def run_guided(args):
             rec.update(status="Not tested (needs a person)", value="",
                        note="needs hands, a phone or watching motion; not judgeable from a screenshot")
             record(od, rec); continue
-        if p.get("prep"):
-            sh(p["prep"], p.get("timeout", 60), od=od)
-            time.sleep(p.get("settle", 3))
         shot = od / f"{p['id']}.png"
-        subprocess.run(["screencapture", "-x", str(shot)])
-        if args.auto:  # someone judges the screenshot afterwards and records it with `ft.py set`
-            status, note = "Review", "screenshot waiting for review"
-        else:
-            status, note = ask(p["feature"], p["prompt"])
-        if p.get("cleanup"):
-            sh(p["cleanup"], 60, od=od)
+        try:
+            if p.get("prep"):
+                sh(p["prep"], p.get("timeout", 60), od=od)
+                time.sleep(p.get("settle", 3))
+            subprocess.run(["screencapture", "-x", str(shot)])
+            if args.auto:  # someone judges the screenshot afterwards and records it with `ft.py set`
+                status, note = "Review", "screenshot waiting for review"
+            else:
+                status, note = ask(p["feature"], p["prompt"])
+        finally:  # close what prep opened, also after Ctrl-C or an error in the dialog
+            if p.get("cleanup"):
+                sh(p["cleanup"], 60, od=od)
         rec.update(status=status, value="", note=note, evidence=str(shot.relative_to(REPO)))
         record(od, rec)
 
