@@ -364,8 +364,9 @@ PROBES = [
     a("pwr.assert", "power", "Power assertions (what holds the machine awake)", "pmset -g assertions",
       lines_value(r"pid \d+\((\w+)\): \[\S+\] \d+:\d+:\d+ (\w+)"), kind="info"),
     a("pwr.cpu", "power", "CPU frequency and package power under load",
-      "for i in $(seq 1 $(sysctl -n hw.ncpu)); do (yes > /dev/null &); done; sleep 2; "
-      "SUDO powermetrics -n 2 -i 2000 --samplers cpu_power,thermal 2>&1 | grep -E 'frequency|Package Power|CPU Power|pressure' | head -20; pkill yes",
+      "pids=(); trap 'kill \"${pids[@]}\" 2>/dev/null' EXIT; trap 'exit 143' TERM INT; "
+      "for i in $(seq 1 $(sysctl -n hw.ncpu)); do yes > /dev/null & pids+=($!); done; sleep 2; "
+      "SUDO powermetrics -n 2 -i 2000 --samplers cpu_power,thermal 2>&1 | grep -E 'frequency|Package Power|CPU Power|pressure' | head -20",
       has(r"((?:Package|CPU) Power: .*)", fail="Degraded"), needs=["sudo"], timeout=60),
     nt("pwr.fans", "power", "Fan speeds", "N/A", "not automated: fan readings depend on the machine's SMC plugin"),
     nt("pwr.sleep", "power", "System sleep and wake", RISKY, "sleep and wake can hang the machine; test it by hand"),
@@ -375,8 +376,8 @@ PROBES = [
     # 12 Storage and USB
     a("sto.nvme", "storage", "NVMe health and TRIM", "system_profiler SPNVMeDataType", has(r"S\.M\.A\.R\.T\. status: (\w+)")),
     a("sto.speed", "storage", "NVMe sequential write / read (4 GB)",
-      "F=$HOME/.ft-speed.bin; dd if=/dev/zero of=$F bs=8m count=512 2>&1 | tail -1; SUDO purge; "
-      "dd if=$F of=/dev/null bs=8m 2>&1 | tail -1; rm -f $F",
+      "F=$HOME/.ft-speed.bin; trap 'rm -f \"$F\"' EXIT; trap 'exit 143' TERM INT; "
+      "dd if=/dev/zero of=$F bs=8m count=512 2>&1 | tail -1; SUDO purge; dd if=$F of=/dev/null bs=8m 2>&1 | tail -1",
       lambda rc, out: (lambda v: (("Pass" if len(v) == 2 and min(v) > 1000 else "Degraded"),
                                   " / ".join(f"{x:.0f} MB/s" for x in v), "write / read"))(
           [int(x) / 1e6 for x in re.findall(r"\((\d+) bytes/sec\)", out)]), needs=["sudo"], timeout=300),

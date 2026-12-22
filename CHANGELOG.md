@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pwr.cpu` ends only the `yes` processes it started (it used `pkill yes`, which matches any process name that contains `yes`), and `pwr.cpu` and `sto.speed` clean up from a `trap`, so a timeout or Ctrl-C no longer leaves the load running or the 4 GB `~/.ft-speed.bin` behind. Run under bash with stand-ins for `powermetrics`, `dd` and `sudo`; not run on a Mac. Test in `tests/test_probes_load.py`.
 - `tally` (used by the Metal, MPS, OpenCL, VideoToolbox and other multi-check probes) is Fail when the output has no `ok` line. Before, a probe that printed nothing, or only `refused` lines, or changed its format, with exit status 0 was a Pass with `0 ok, 0 bad`; this is what `docs/HOW-IT-WORKS.md` already said. Test in `tests/test_probes_tally.py`.
 - `plat.panics` and `plat.corecapture` could not fail. They looked for `panic*`, but Intel macOS names the files `Kernel-<date>.panic`; the exit status of `find` was thrown away; and the value counted characters. They now match both `*.panic` and `panic*`, take the boot time as a date string, count file names, and report Error when `find` fails. `plat.crashes` and `rel.end` get the same exit status check and no longer fail when the user's `DiagnosticReports` folder does not exist. Run against fixture folders under bash; not run on a Mac. Tests in `tests/test_probes_files.py`.
 - `guided`: the cleanup command of an item (closing the app that `prep` opened) runs in a `finally`, so Ctrl-C or an error in the dialog no longer leaves it open. Test in `tests/test_ft_guided.py`.
