@@ -120,6 +120,10 @@ Not tested yet: any AMD or Intel only machine, a desktop, macOS 15. The interfac
 
 `probes.py` is a list of dictionaries: a shell command and a function that reads its output and returns a status, a measured value and a note. `ft.py` runs them, saves the output, and builds the tables. The Swift and Objective-C probes print one `ok`, `FAIL` or `refused` line per check, and the runner counts them. Details, including how each status is decided: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
+## Panic tools
+
+Two small tools in `tools/` (Python 3.9, standard library only) for kext panics: `buildid.py` says which release a loaded kext came from, by its build id (`LC_UUID`), and `panicmap.py` names the kext frames of a panic from the symbol table of the kext binary, offline, and refuses when the build id does not match. See [docs/PANIC-TOOLS.md](docs/PANIC-TOOLS.md).
+
 ## Licence
 
 ISC. See [LICENSE](LICENSE).
