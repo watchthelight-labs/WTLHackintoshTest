@@ -69,8 +69,9 @@ def tally(okrx, badrx, refusedrx=None):
         ref = len(re.findall(refusedrx, out, re.M)) if refusedrx else 0
         bad_names = [m.group(1) for m in re.finditer(badrx, out, re.M)][:8]
         v = f"{ok} ok, {bad} bad" + (f", {ref} refused" if refusedrx else "")
-        st = "Fail" if (ok == 0 and rc != 0) or (ok == 0 and bad) else ("Degraded" if bad else "Pass")
-        return st, v, ("bad: " + ", ".join(bad_names)) if bad_names else ""
+        st = "Fail" if ok == 0 else ("Degraded" if bad else "Pass")  # no ok line at all is never a Pass
+        note = ("bad: " + ", ".join(bad_names)) if bad_names else ("no ok line in the output" if ok == 0 else "")
+        return st, v, note
     return f
 
 
