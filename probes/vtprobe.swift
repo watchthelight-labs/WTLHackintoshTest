@@ -60,19 +60,32 @@ func encode(_ name: String, codec: AVVideoCodecType, w: Int, h: Int, requireHW: 
          kCVPixelBufferHeightKey as String: h, kCVPixelBufferIOSurfacePropertiesKey as String: [:]])
     wr.add(inp); guard wr.startWriting() else { return nil }; wr.startSession(atSourceTime: .zero)
     let t0 = Date()
+    // an early exit leaves no half written clip behind
+    func giveUp(_ why: String) -> URL? { print("  writer \(name): \(why)"); wr.cancelWriting(); try? FileManager.default.removeItem(at: url); return nil }
+    var done = 0
     for f in 0..<120 {
-        while !inp.isReadyForMoreMediaData { usleep(1000) }
-        var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, ad.pixelBufferPool!, &pb)
-        guard let b = pb else { return nil }
+        // a writer that failed (the encoder or the driver) must end the wait, not spin until the runner's timeout
+        while !inp.isReadyForMoreMediaData {
+            if wr.status != .writing || Date().timeIntervalSince(t0) > 60 { break }
+            usleep(1000)
+        }
+        if wr.status != .writing { break }
+        if !inp.isReadyForMoreMediaData { return giveUp("no room for a frame after 60 s") }
+        guard let pool = ad.pixelBufferPool else { return giveUp("no pixel buffer pool") }
+        var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb)
+        guard let b = pb else { return giveUp("no pixel buffer") }
         CVPixelBufferLockBaseAddress(b, []); let p = CVPixelBufferGetBaseAddress(b)!.assumingMemoryBound(to: UInt8.self)
         let bpr = CVPixelBufferGetBytesPerRow(b)
         for y in 0..<h { for x in stride(from: 0, to: w, by: 1) { let i = y * bpr + x * 4
             p[i] = UInt8((x + f * 4) & 255); p[i + 1] = UInt8((y + f * 2) & 255); p[i + 2] = UInt8(((x / 64 + y / 64 + f / 10) & 1) * 200); p[i + 3] = 255 } }
         CVPixelBufferUnlockBaseAddress(b, [])
         if !ad.append(b, withPresentationTime: CMTime(value: Int64(f), timescale: 60)) { break }
+        done += 1
     }
+    if wr.status != .writing { return giveUp(wr.error?.localizedDescription ?? "status \(wr.status.rawValue)") }
+    if done < 120 { return giveUp("only \(done) of 120 frames") }
     inp.markAsFinished(); let sem = DispatchSemaphore(value: 0); wr.finishWriting { sem.signal() }; sem.wait()
-    if wr.status != .completed { print("  writer \(name): \(wr.error?.localizedDescription ?? "status \(wr.status.rawValue)")"); return nil }
+    if wr.status != .completed { return giveUp(wr.error?.localizedDescription ?? "status \(wr.status.rawValue)") }
     print("  encoded \(name) \(w)x\(h) 120 frames in \(String(format: "%.2f", Date().timeIntervalSince(t0))) s")
     return url
 }

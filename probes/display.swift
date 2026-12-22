@@ -28,26 +28,28 @@ case "setmode":
     var cfg: CGDisplayConfigRef?; CGBeginDisplayConfiguration(&cfg); CGConfigureDisplayWithDisplayMode(cfg, did, alt, nil)
     let r = CGCompleteDisplayConfiguration(cfg, .forSession)
     Thread.sleep(forTimeInterval: 10)
-    let held = CGDisplayCopyDisplayMode(did)!
+    let held = CGDisplayCopyDisplayMode(did)      // read it, put the old mode back, and only then judge
     CGBeginDisplayConfiguration(&cfg); CGConfigureDisplayWithDisplayMode(cfg, did, cur, nil); CGCompleteDisplayConfiguration(cfg, .forSession)
     Thread.sleep(forTimeInterval: 2)
-    let back = CGDisplayCopyDisplayMode(did)!
-    let line = "before \(desc(cur)) set \(desc(alt)) rc \(r.rawValue) after 10 s \(desc(held)) restored \(desc(back))"
-    print(held.width == alt.width && held.pixelWidth == alt.pixelWidth && back.width == cur.width ? "ok \(line)" : "FAIL \(line)")
+    let back = CGDisplayCopyDisplayMode(did)
+    let line = "before \(desc(cur)) set \(desc(alt)) rc \(r.rawValue) after 10 s \(held.map(desc) ?? "?") restored \(back.map(desc) ?? "?")"
+    print(held?.width == alt.width && held?.pixelWidth == alt.pixelWidth && back?.width == cur.width ? "ok \(line)" : "FAIL \(line)")
 case "gamma":
     let n: UInt32 = 256
     var r0 = [CGGammaValue](repeating: 0, count: Int(n)), g0 = r0, b0 = r0; var cnt: UInt32 = 0
     CGGetDisplayTransferByTable(did, n, &r0, &g0, &b0, &cnt)
+    if cnt == 0 { print("FAIL the display returns no gamma table"); exit(2) }       // nothing was changed yet
     var lin = (0..<Int(cnt)).map { CGGammaValue($0) / CGGammaValue(cnt - 1) }; var lin2 = lin; var cool = lin.map { $0 * 0.8 }
     let e = CGSetDisplayTransferByTable(did, cnt, &lin, &lin2, &cool)
     var r1 = [CGGammaValue](repeating: 0, count: Int(n)), g1 = r1, b1 = r1; var c1: UInt32 = 0
     CGGetDisplayTransferByTable(did, n, &r1, &g1, &b1, &c1)
-    let took = abs(b1[Int(c1) - 1] - 0.8) < 0.02
-    CGSetDisplayTransferByTable(did, cnt, &r0, &g0, &b0)
+    CGSetDisplayTransferByTable(did, cnt, &r0, &g0, &b0)                   // put the old table back before any judging
     var r2 = [CGGammaValue](repeating: 0, count: Int(n)), g2 = r2, b2 = r2; var c2: UInt32 = 0
     CGGetDisplayTransferByTable(did, n, &r2, &g2, &b2, &c2)
-    let back = abs(b2[Int(c2) - 1] - b0[Int(cnt) - 1]) < 0.01
-    let line = "table \(cnt) entries, set rc \(e.rawValue), blue top before \(b0[Int(cnt) - 1]) set \(b1[Int(c1) - 1]) restored \(b2[Int(c2) - 1])"
+    let top = { (b: [CGGammaValue], c: UInt32) -> CGGammaValue in c > 0 ? b[Int(c) - 1] : -1 }   // -1: the read-back failed
+    let took = abs(top(b1, c1) - 0.8) < 0.02
+    let back = abs(top(b2, c2) - top(b0, cnt)) < 0.01
+    let line = "table \(cnt) entries, set rc \(e.rawValue), blue top before \(top(b0, cnt)) set \(top(b1, c1)) restored \(top(b2, c2))"
     print(took && back ? "ok \(line)" : "FAIL \(line)")
 case "edr":
     let s = NSScreen.main!
