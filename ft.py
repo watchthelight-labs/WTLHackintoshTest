@@ -14,7 +14,7 @@ runs while that guard file is pending (see guard_clear); after FT_GUARD_WAIT sec
 recorded as Skipped instead of blocking. The report compares numbers between passes with a relative tolerance (probe
 key tol, default 0.10).
 """
-import argparse, datetime, json, os, re, subprocess, sys, time
+import argparse, datetime, json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -90,13 +90,37 @@ def sh(cmd, timeout=120, pw=False, od=None):
     else:
         env.pop("FT_PW", None)  # only the commands that run SUDO get the password; probe scripts and binaries never see it
     t0 = time.time()
+    # own session: on a timeout or Ctrl-C everything the command started (background loads, dd) goes with it
+    p = subprocess.Popen([SHELL, "-c", cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                         start_new_session=True)
     try:
-        r = subprocess.run([SHELL, "-c", cmd], capture_output=True, text=True, timeout=timeout, env=env)
-        out = r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")
-        return r.returncode, out, time.time() - t0
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return 124, out + f"\n[timeout after {timeout}s]", time.time() - t0
+        so, se = p.communicate(timeout=timeout)
+        out = so + (("\n[stderr]\n" + se) if se.strip() else "")
+        return p.returncode, out, time.time() - t0
+    except subprocess.TimeoutExpired:
+        so, _se = stop_group(p)
+        return 124, so + f"\n[timeout after {timeout}s]", time.time() - t0
+    except BaseException:
+        stop_group(p)
+        raise
+
+
+def stop_group(p):
+    """TERM to the whole process group, so that a trap can clean up; KILL if it is still there after 3 s. Returns the
+    output that was left."""
+    def signal_group(sig):
+        try:
+            os.killpg(p.pid, sig)
+        except (ProcessLookupError, PermissionError):  # gone, or a root process of the group (sudo) that stays
+            pass
+    signal_group(signal.SIGTERM)
+    try:
+        return p.communicate(timeout=3)
+    except subprocess.TimeoutExpired:
+        signal_group(signal.SIGKILL)
+        return p.communicate()
+    finally:
+        signal_group(signal.SIGKILL)  # anything that ignored TERM and is still in the group
 
 
 def osa(script, timeout=3600):
