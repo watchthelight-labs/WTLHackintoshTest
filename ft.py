@@ -22,6 +22,7 @@ REPO = Path(os.environ.get("FT_OUT") or "results").resolve()  # results root; --
 sys.path.insert(0, str(HERE))
 import probes as P  # noqa: E402
 
+SHELL = "/bin/zsh"
 STATUSES = ["Pass", "Degraded", "Fail", "Not tested (no equipment)", "Not tested (risky)", "N/A", "Skipped", "Error"]
 
 
@@ -86,9 +87,11 @@ def sh(cmd, timeout=120, pw=False, od=None):
     env = dict(os.environ, FT_REPO=str(REPO), FT_HERE=str(HERE), FT_OD=str(od or "/tmp"))
     if pw:
         cmd = cmd.replace("SUDO ", "printf '%s\\n' \"$FT_PW\" | sudo -S -p '' ")
+    else:
+        env.pop("FT_PW", None)  # only the commands that run SUDO get the password; probe scripts and binaries never see it
     t0 = time.time()
     try:
-        r = subprocess.run(["/bin/zsh", "-c", cmd], capture_output=True, text=True, timeout=timeout, env=env)
+        r = subprocess.run([SHELL, "-c", cmd], capture_output=True, text=True, timeout=timeout, env=env)
         out = r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")
         return r.returncode, out, time.time() - t0
     except subprocess.TimeoutExpired as e:
