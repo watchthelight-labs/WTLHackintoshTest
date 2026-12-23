@@ -38,14 +38,31 @@ def boot_sec():
     return int(m.group(1)) if m else None
 
 
+def boot_id():
+    r = subprocess.run(["sysctl", "-n", "kern.bootsessionuuid"], capture_output=True, text=True)
+    m = re.fullmatch(r"[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}", r.stdout.strip())
+    return m.group(0) if m else ""
+
+
+def this_boot(guard):
+    """True when the guard recorded this result in the boot that runs now. kern.boottime is the wall clock minus the
+    uptime, so it moves when the clock is corrected; kern.bootsessionuuid is made once per boot and stays. The id
+    decides when both sides have one, else the two boot times have to agree within 10 seconds."""
+    there, here = guard.get("started_session"), boot_id()
+    if there and here:
+        return there == here
+    there, here = guard.get("started_boot"), boot_sec()
+    return isinstance(there, int) and here is not None and abs(there - here) <= 10
+
+
 GUARD_WAIT = float(os.environ.get("FT_GUARD_WAIT", "900"))
 guard_state = {"timed_out": False}
 
 
 def guard_clear():
     """(clear, why). FT_GUARD_FILE names a JSON file that a driver rollback guard keeps while it waits for the user to
-    confirm a boot. It is clear when it is missing, or has result "pass" and a started_boot equal to this boot (a
-    pass left over from an earlier boot does not count)."""
+    confirm a boot. It is clear when it is missing, or has result "pass" and was written in this boot (a pass left
+    over from an earlier boot does not count)."""
     if not os.environ.get("FT_GUARD_FILE"):
         return True, "no guard file"
     p = Path(os.environ["FT_GUARD_FILE"]).expanduser()
@@ -57,7 +74,7 @@ def guard_clear():
         return False, f"unreadable guard file: {e!r}"
     if j.get("result") != "pass":
         return False, f"result={j.get('result') or 'pending'}"
-    if j.get("started_boot") != boot_sec():
+    if not this_boot(j):
         return False, f"started_boot={j.get('started_boot')} is not this boot ({boot_sec()})"
     return True, "pass on this boot"
 

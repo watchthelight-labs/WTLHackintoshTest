@@ -10,7 +10,8 @@
 - `guided`: the cleanup command of an item (closing the app that `prep` opened) runs in a `finally`, so Ctrl-C or an error in the dialog no longer leaves it open. Test in `tests/test_ft_guided.py`.
 - A probe that runs into its timeout, or is stopped with Ctrl-C, takes everything it started with it: the shell now runs in its own process group, gets TERM (so that a `trap` can clean up) and then KILL. Before, only the shell died, and the `yes` loads of `pwr.cpu` kept every core busy. Not run on a Mac (tested with bash). Test in `tests/test_ft_sh.py`.
 - `FT_PW` is passed only to the probe commands that run `SUDO`. Before, every probe saw it, including the scripts and programs built from the nvidia-macos-driver checkout. Test in `tests/test_ft_sh.py`; `bash tests/run.sh` runs all tests (no Mac needed).
-- The guard wait gives up after `FT_GUARD_WAIT` seconds (default 900) and records the GUI, sound and pointer probes as Skipped instead of blocking for ever. A guard file only counts as clear with `result` pass and a `started_boot` equal to this boot.
+- A guard file is matched to the running boot by `started_session` (`kern.bootsessionuuid`, written by WTLGpuGuard and WTLWifiGuard), or by boot times within 10 seconds when one side has no id. `kern.boottime` moves when the clock is corrected, so a pass of this very boot could count as an old one, and every GUI, sound and pointer probe was skipped after the wait. Test in `tests/test_ft_guard.py`.
+- The guard wait gives up after `FT_GUARD_WAIT` seconds (default 900) and records the GUI, sound and pointer probes as Skipped instead of blocking for ever. A guard file only counts as clear with `result` pass from this boot.
 - `diff.md` treats numbers as equal within a relative tolerance (probe key `tol`, default 0.10) and has a delta column. A run to run spread of a few percent no longer fills the diff.
 
 ## 0.1.0 (2026-10-19)

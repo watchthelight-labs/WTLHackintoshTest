@@ -75,7 +75,7 @@ Options and environment:
 | `set --pass A <id> <status> <note>` | record a judgement afterwards, for example after looking at the `--auto` screenshots |
 | `FT_PW` | password for the sudo probes; read from the environment, never written anywhere, and handed only to the commands that run `SUDO` (no other probe sees it) |
 | `FT_GUARD_WAIT` | seconds the GUI, sound and pointer probes wait for the guard file before they are recorded as Skipped (default 900) |
-| `FT_GUARD_FILE` | path to a JSON file a driver rollback guard keeps while it waits for you to confirm a boot. GUI probes wait until it is gone, or has `"result": "pass"` with a `started_boot` equal to this boot (a pass left from an earlier boot does not count), so the test does not move windows around while you are supposed to be looking at the screen. Leave it unset if you have no such guard |
+| `FT_GUARD_FILE` | path to a JSON file a driver rollback guard keeps while it waits for you to confirm a boot. GUI probes wait until it is gone, or has `"result": "pass"` from this boot: the same `started_session` (`kern.bootsessionuuid`), or without that id a `started_boot` within 10 seconds of `kern.boottime` (a pass left from an earlier boot does not count), so the test does not move windows around while you are supposed to be looking at the screen. Leave it unset if you have no such guard |
 
 Probes that open apps, change the display mode or brightness, or play sound ask first (a dialog with Skip that times out to Continue after 20 s). The camera, microphone and screen recording probes trigger the usual macOS permission prompts for Terminal the first time.
 
