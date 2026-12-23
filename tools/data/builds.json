@@ -1,0 +1,1285 @@
+{
+ "builds": [
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.voodoo.driver.VoodooHDA",
+   "file": "VoodooHDA.zip!Contents/MacOS/VoodooHDA",
+   "release": "WTLAudio run 39049723669",
+   "uuid": "5138C8E8-490F-3E54-8D61-EED89D0A1181",
+   "version": "3.7.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.voodoo.driver.VoodooHDA",
+   "file": "VoodooHDA.zip!Contents/MacOS/VoodooHDA",
+   "release": "WTLAudio run 39778980420",
+   "uuid": "5138C8E8-490F-3E54-8D61-EED89D0A1181",
+   "version": "3.7.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.voodoo.driver.VoodooHDA",
+   "file": "VoodooHDA.zip!Contents/MacOS/VoodooHDA",
+   "release": "WTLAudio run 40739941961",
+   "uuid": "5138C8E8-490F-3E54-8D61-EED89D0A1181",
+   "version": "3.7.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.voodoo.driver.VoodooHDA",
+   "file": "VoodooHDA.zip!Contents/MacOS/VoodooHDA",
+   "release": "WTLAudio run 41194423804",
+   "uuid": "5138C8E8-490F-3E54-8D61-EED89D0A1181",
+   "version": "3.7.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.voodoo.driver.VoodooHDA",
+   "file": "VoodooHDA.zip!Contents/MacOS/VoodooHDA",
+   "release": "WTLAudio run 45823558911",
+   "uuid": "5138C8E8-490F-3E54-8D61-EED89D0A1181",
+   "version": "3.7.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix-0.2.0-RELEASE.zip!LegionBtFix-0.2.0/LegionBtFix.kext/Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix 0.2.0",
+   "uuid": "13399228-663D-366E-B94C-990445ABADF7",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix-0.2.0-ci.zip!LegionBtFix-0.2.0/LegionBtFix.kext/Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix 0.2.0",
+   "uuid": "13399228-663D-366E-B94C-990445ABADF7",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39049496188",
+   "uuid": "13399228-663D-366E-B94C-990445ABADF7",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39049496754",
+   "uuid": "13399228-663D-366E-B94C-990445ABADF7",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39049497187",
+   "uuid": "13399228-663D-366E-B94C-990445ABADF7",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40563411437",
+   "uuid": "603B1D87-CA2F-31C2-B271-A79D751B368E",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39778906074",
+   "uuid": "74736628-8C96-3C67-AEED-CEB921000EC5",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39779442110",
+   "uuid": "74736628-8C96-3C67-AEED-CEB921000EC5",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 39153828204",
+   "uuid": "E5901CF0-B116-3D9B-9C43-E2F8E67BD00E",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix-0.3.0-ci.zip!LegionBtFix-0.3.0/LegionBtFix.kext/Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix 0.3.0",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40729722171",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40736813925",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40736934865",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40736936565",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 40789105842",
+   "uuid": "163CFE75-BBBA-39DA-85D2-0E859D2BBA28",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 42942097362",
+   "uuid": "4FEC524A-9478-3CCD-B62A-DF9F6105780B",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 41091008926",
+   "uuid": "813BB888-DF4B-37C0-B132-4078A20DDCF6",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 44981938598",
+   "uuid": "84492857-1119-389E-9210-4EB76A3D0731",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 41194409586",
+   "uuid": "C073D4C5-6126-38D5-BBA4-F9DA0A760C92",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix.zip!Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix run 43460852412",
+   "uuid": "F7F19D84-A200-325A-9508-7E2FAD9BDEDF",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionBtFix",
+   "file": "LegionBtFix-0.3.0-RELEASE.zip!LegionBtFix-0.3.0/LegionBtFix.kext/Contents/MacOS/LegionBtFix",
+   "release": "WTLLegionBtFix 0.3.0",
+   "uuid": "FD7E0CF7-2F78-3873-B773-28BD37FA1206",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.2.0-ci.zip!LegionCpuPower-0.2.0/LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.2.0",
+   "uuid": "8186CE48-257B-3013-BFE4-EA75652F15D6",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.2.0.zip!LegionCpuPower-0.2.0/LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.2.0",
+   "uuid": "8186CE48-257B-3013-BFE4-EA75652F15D6",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39268671320",
+   "uuid": "8186CE48-257B-3013-BFE4-EA75652F15D6",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39268729398",
+   "uuid": "8186CE48-257B-3013-BFE4-EA75652F15D6",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39268730543",
+   "uuid": "8186CE48-257B-3013-BFE4-EA75652F15D6",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.3.3-ci.zip!LegionCpuPower-0.3.3/LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "1EF16A02-8929-35A3-AB46-CB39B734D400",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.3.3.zip!LegionCpuPower-0.3.3/LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "1EF16A02-8929-35A3-AB46-CB39B734D400",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39286245231",
+   "uuid": "1EF16A02-8929-35A3-AB46-CB39B734D400",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39286250707",
+   "uuid": "1EF16A02-8929-35A3-AB46-CB39B734D400",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39286252158",
+   "uuid": "1EF16A02-8929-35A3-AB46-CB39B734D400",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 39778916186",
+   "uuid": "BA4B83BB-353D-36CD-93C9-C139E19B3307",
+   "version": "0.3.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 41194413009",
+   "uuid": "073FBBA9-7C42-3EE4-BA58-CBD91C3AB80F",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 44981946072",
+   "uuid": "10B503B0-EFCB-3FBD-9F60-FD645EFA0EE0",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 43460857065",
+   "uuid": "1821723D-341F-3D5C-8EC0-63EC2974F6D6",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 40729738325",
+   "uuid": "228802F2-0772-3AC3-AF71-D018F396EA24",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 40739929634",
+   "uuid": "228802F2-0772-3AC3-AF71-D018F396EA24",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.4.1.zip!LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.4.1",
+   "uuid": "4228F9AA-AA09-3E93-9444-07BF86342465",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 40563775077",
+   "uuid": "7864EB63-7230-391E-9A83-988CA1936988",
+   "version": "0.4.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.4.2-ci.zip!LegionCpuPower-0.4.2/LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.4.2",
+   "uuid": "1CD4B1E1-31D6-3549-9276-28C0238C676A",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower-0.4.2.zip!LegionCpuPower.kext/Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower 0.4.2",
+   "uuid": "1CD4B1E1-31D6-3549-9276-28C0238C676A",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 45877568005",
+   "uuid": "1CD4B1E1-31D6-3549-9276-28C0238C676A",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 45877570933",
+   "uuid": "1CD4B1E1-31D6-3549-9276-28C0238C676A",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 45877592126",
+   "uuid": "1CD4B1E1-31D6-3549-9276-28C0238C676A",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 51047714278",
+   "uuid": "E7B54FD5-9D75-3EBE-B614-787BAB616756",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuPower",
+   "file": "LegionCpuPower.zip!Contents/MacOS/LegionCpuPower",
+   "release": "WTLLegionCpuPower run 51048439353",
+   "uuid": "E7B54FD5-9D75-3EBE-B614-787BAB616756",
+   "version": "0.4.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuProbe",
+   "file": "LegionCpuPower-0.4.2-ci.zip!LegionCpuPower-0.4.2/LegionCpuProbe.kext/Contents/MacOS/LegionCpuProbe",
+   "release": "WTLLegionCpuPower 0.4.2",
+   "uuid": "A4E9428B-5CB7-3B40-A551-DB8CD3FB5DEE",
+   "version": "1.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuProbe",
+   "file": "LegionCpuPower-0.2.0-ci.zip!LegionCpuPower-0.2.0/LegionCpuProbe.kext/Contents/MacOS/LegionCpuProbe",
+   "release": "WTLLegionCpuPower 0.2.0",
+   "uuid": "FF5AAA4C-23C3-3834-ABE2-7565EA9DB916",
+   "version": "1.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuProbe",
+   "file": "LegionCpuPower-0.2.0.zip!LegionCpuPower-0.2.0/LegionCpuProbe.kext/Contents/MacOS/LegionCpuProbe",
+   "release": "WTLLegionCpuPower 0.2.0",
+   "uuid": "FF5AAA4C-23C3-3834-ABE2-7565EA9DB916",
+   "version": "1.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuProbe",
+   "file": "LegionCpuPower-0.3.3-ci.zip!LegionCpuPower-0.3.3/LegionCpuProbe.kext/Contents/MacOS/LegionCpuProbe",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "FF5AAA4C-23C3-3834-ABE2-7565EA9DB916",
+   "version": "1.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.LegionCpuProbe",
+   "file": "LegionCpuPower-0.3.3.zip!LegionCpuPower-0.3.3/LegionCpuProbe.kext/Contents/MacOS/LegionCpuProbe",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "FF5AAA4C-23C3-3834-ABE2-7565EA9DB916",
+   "version": "1.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.0-RELEASE.zip!MtkBt-0.2.0/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.0",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.0-ci.zip!MtkBt-0.2.0/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.0",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39049485499",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39049485519",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39049485525",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39129665859",
+   "uuid": "935FE2D3-9AEB-3638-A76C-7FCA686878E4",
+   "version": "0.2.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.1-RELEASE.zip!MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.1",
+   "uuid": "20A0052C-45E2-32A9-B10E-230AB98EB1E0",
+   "version": "0.2.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.1-ci.zip!MtkBt-0.2.1/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.1",
+   "uuid": "20A0052C-45E2-32A9-B10E-230AB98EB1E0",
+   "version": "0.2.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39135973153",
+   "uuid": "20A0052C-45E2-32A9-B10E-230AB98EB1E0",
+   "version": "0.2.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39135976468",
+   "uuid": "20A0052C-45E2-32A9-B10E-230AB98EB1E0",
+   "version": "0.2.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39135976808",
+   "uuid": "20A0052C-45E2-32A9-B10E-230AB98EB1E0",
+   "version": "0.2.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.2-RELEASE.zip!MtkBt-0.2.2/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.2",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.2-ci.zip!MtkBt-0.2.2/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.2",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39149360774",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39149362683",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39149379637",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39150512250",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39150774499",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39151317817",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39153831949",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39447196532",
+   "uuid": "F8741787-1E17-3DB6-BCEB-7F1598992E39",
+   "version": "0.2.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.3-ci.zip!MtkBt-0.2.3/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.3",
+   "uuid": "D0FE79C2-93FA-347C-87CE-E953D81A81B9",
+   "version": "0.2.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39636821248",
+   "uuid": "D0FE79C2-93FA-347C-87CE-E953D81A81B9",
+   "version": "0.2.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39636950483",
+   "uuid": "D0FE79C2-93FA-347C-87CE-E953D81A81B9",
+   "version": "0.2.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39636950506",
+   "uuid": "D0FE79C2-93FA-347C-87CE-E953D81A81B9",
+   "version": "0.2.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt-0.2.4-ci.zip!MtkBt-0.2.4/MtkBt.kext/Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth 0.2.4",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39748855262",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39749367092",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39749400940",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39749401048",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39779018599",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39779464035",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39779669240",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 39974963447",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 40563400084",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 40564365062",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 40680479830",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 40739946624",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 40789809239",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 41194417876",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkBt",
+   "file": "MtkBt.zip!Contents/MacOS/MtkBt",
+   "release": "WTLMtkBluetooth run 42941523200",
+   "uuid": "BFE44C2D-61FE-3173-B252-9085598D01D7",
+   "version": "0.2.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.10.0-RELEASE.zip!MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.10.0",
+   "uuid": "E274EB53-3B72-32C5-A81C-707DEEEE6ED7",
+   "version": "0.10.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.11.0-RELEASE.zip!MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.11.0",
+   "uuid": "4BBA62BB-5BE7-322D-8012-AD8C9C6B5A49",
+   "version": "0.11.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.11.1-RELEASE.zip!MtkWlan-0.11.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.11.1",
+   "uuid": "FB81A0F2-6E95-338C-91D7-90BEAE5626C2",
+   "version": "0.11.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.11.3-RELEASE.zip!MtkWlan-0.11.3/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.11.3",
+   "uuid": "6BA45B22-6174-3DE9-848A-4F80BCEBEA77",
+   "version": "0.11.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.11.3+0.4.11.zip!mt7925-wifi-bundle-0.11.3+0.4.11/MtkWlan-0.11.3/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.11.3",
+   "uuid": "6BA45B22-6174-3DE9-848A-4F80BCEBEA77",
+   "version": "0.11.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.12.1-RELEASE.zip!MtkWlan-0.12.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E",
+   "version": "0.12.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.13.zip!mt7925-wifi-bundle-0.12.1+0.4.13/MtkWlan-0.12.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E",
+   "version": "0.12.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.14.zip!mt7925-wifi-bundle-0.12.1+0.4.14/MtkWlan-0.12.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E",
+   "version": "0.12.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.15.zip!mt7925-wifi-bundle-0.12.1+0.4.15/MtkWlan-0.12.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E",
+   "version": "0.12.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.16.zip!mt7925-wifi-bundle-0.12.1+0.4.16/MtkWlan-0.12.1/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E",
+   "version": "0.12.1"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.12.2-RELEASE.zip!MtkWlan-0.12.2/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.2",
+   "uuid": "0130EFA7-B74F-3D4F-9AF1-BBD0B5F5E838",
+   "version": "0.12.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.12.2+0.4.16.zip!mt7925-wifi-bundle-0.12.2+0.4.16/MtkWlan-0.12.2/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.12.2",
+   "uuid": "0130EFA7-B74F-3D4F-9AF1-BBD0B5F5E838",
+   "version": "0.12.2"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.13.0-RELEASE.zip!MtkWlan-0.13.0/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.13.0",
+   "uuid": "209005AA-9335-313A-AEF8-9993B279346E",
+   "version": "0.13.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "mt7925-wifi-bundle-0.13.0+0.4.17.zip!mt7925-wifi-bundle-0.13.0+0.4.17/MtkWlan-0.13.0/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.13.0",
+   "uuid": "209005AA-9335-313A-AEF8-9993B279346E",
+   "version": "0.13.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlan",
+   "file": "MtkWlan-0.9.0-RELEASE.zip!MtkWlan-0.9.0/MtkWlan.kext/Contents/MacOS/MtkWlan",
+   "release": "WTLWireless 0.9.0",
+   "uuid": "12DAEDFA-209A-3E06-A24A-30D90CF91B60",
+   "version": "0.9.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.10-RELEASE.zip!MtkWlanNative-0.4.10/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.10",
+   "uuid": "D86184C8-6699-3006-9704-BC8AFD396A63",
+   "version": "0.4.10"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.11-RELEASE.zip!MtkWlanNative-0.4.11/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.11",
+   "uuid": "BEE9FE4D-1AB6-3302-9BFF-337F8AE8C860",
+   "version": "0.4.11"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.11.3+0.4.11.zip!mt7925-wifi-bundle-0.11.3+0.4.11/MtkWlanNative-0.4.11/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.11.3",
+   "uuid": "BEE9FE4D-1AB6-3302-9BFF-337F8AE8C860",
+   "version": "0.4.11"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.13-RELEASE.zip!MtkWlanNative-0.4.13/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.13",
+   "uuid": "F2A1A8F0-D459-3697-AC19-B6F0D3E5C2EC",
+   "version": "0.4.13"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.13.zip!mt7925-wifi-bundle-0.12.1+0.4.13/MtkWlanNative-0.4.13/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "F2A1A8F0-D459-3697-AC19-B6F0D3E5C2EC",
+   "version": "0.4.13"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.14-RELEASE.zip!MtkWlanNative-0.4.14/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.14",
+   "uuid": "1FCF2BEC-485C-31A0-8787-73D8A4F7CE6A",
+   "version": "0.4.14"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.14.zip!mt7925-wifi-bundle-0.12.1+0.4.14/MtkWlanNative-0.4.14/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "1FCF2BEC-485C-31A0-8787-73D8A4F7CE6A",
+   "version": "0.4.14"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.15-RELEASE.zip!MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.15",
+   "uuid": "A5A006E6-C5F0-3A73-928B-CDB54BCAABCE",
+   "version": "0.4.15"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.15.zip!mt7925-wifi-bundle-0.12.1+0.4.15/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "A5A006E6-C5F0-3A73-928B-CDB54BCAABCE",
+   "version": "0.4.15"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.16-RELEASE.zip!MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.16",
+   "uuid": "B89DA8DF-CFE4-3288-AFA8-296C8C2251A8",
+   "version": "0.4.16"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.12.1+0.4.16.zip!mt7925-wifi-bundle-0.12.1+0.4.16/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.12.1",
+   "uuid": "B89DA8DF-CFE4-3288-AFA8-296C8C2251A8",
+   "version": "0.4.16"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.12.2+0.4.16.zip!mt7925-wifi-bundle-0.12.2+0.4.16/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.12.2",
+   "uuid": "B89DA8DF-CFE4-3288-AFA8-296C8C2251A8",
+   "version": "0.4.16"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.17-RELEASE.zip!MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.17",
+   "uuid": "49F405A7-3510-32E4-B5F3-20D69FB899B0",
+   "version": "0.4.17"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "mt7925-wifi-bundle-0.13.0+0.4.17.zip!mt7925-wifi-bundle-0.13.0+0.4.17/MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWireless 0.13.0",
+   "uuid": "49F405A7-3510-32E4-B5F3-20D69FB899B0",
+   "version": "0.4.17"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.5-RELEASE.zip!MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.5",
+   "uuid": "AC38B719-ED6E-30E3-AA37-62A5E9848F11",
+   "version": "0.4.5"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.MtkWlanNative",
+   "file": "MtkWlanNative-0.4.9-RELEASE.zip!MtkWlanNative.kext/Contents/MacOS/MtkWlanNative",
+   "release": "WTLWifiMenu 0.4.9",
+   "uuid": "3CC48BCB-CA54-37EA-97F9-85E1CE002636",
+   "version": "0.4.9"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless",
+   "file": "WTLWireless-0.14.0-RELEASE.zip!WTLWireless-0.14.0/WTLWireless.kext/Contents/MacOS/WTLWireless",
+   "release": "WTLWireless 0.14.0",
+   "uuid": "26CBAF3A-DF3A-3C12-A938-AA2A391761AE",
+   "version": "0.14.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless",
+   "file": "WTLWireless-0.15.0-RELEASE.zip!WTLWireless-0.15.0/WTLWireless.kext/Contents/MacOS/WTLWireless",
+   "release": "WTLWireless 0.15.0",
+   "uuid": "CDC0F8CC-CD5E-3E40-A87A-115BAF8AD50C",
+   "version": "0.15.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless",
+   "file": "WTLWireless-0.15.3-RELEASE.zip!WTLWireless-0.15.3/WTLWireless.kext/Contents/MacOS/WTLWireless",
+   "release": "WTLWireless 0.15.3",
+   "uuid": "00BA8B26-62E0-3227-B299-CFE9F825EE93",
+   "version": "0.15.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless",
+   "file": "WTLWireless-0.15.4-RELEASE.zip!WTLWireless-0.15.4/WTLWireless.kext/Contents/MacOS/WTLWireless",
+   "release": "WTLWireless 0.15.4",
+   "uuid": "C6130AFC-D8B5-37A1-A6A9-5E3F94654AC5",
+   "version": "0.15.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless",
+   "file": "WTLWireless-0.15.5-RELEASE.zip!WTLWireless-0.15.5/WTLWireless.kext/Contents/MacOS/WTLWireless",
+   "release": "WTLWireless 0.15.5",
+   "uuid": "63C765EE-349F-3036-9429-4370459739FB",
+   "version": "0.15.5"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Bt",
+   "file": "WTLWireless-0.14.0-RELEASE.zip!WTLWireless-0.14.0/WTLWireless.kext/Contents/PlugIns/WTLWirelessBt.kext/Contents/MacOS/WTLWirelessBt",
+   "release": "WTLWireless 0.14.0",
+   "uuid": "852622BF-782F-34ED-B737-61BBAFD75956",
+   "version": "0.14.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Bt",
+   "file": "WTLWireless-0.15.0-RELEASE.zip!WTLWireless-0.15.0/WTLWireless.kext/Contents/PlugIns/WTLWirelessBt.kext/Contents/MacOS/WTLWirelessBt",
+   "release": "WTLWireless 0.15.0",
+   "uuid": "C22AC31E-E05F-3EEE-85E6-A30CDBDFED39",
+   "version": "0.15.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Bt",
+   "file": "WTLWireless-0.15.3-RELEASE.zip!WTLWireless-0.15.3/WTLWireless.kext/Contents/PlugIns/WTLWirelessBt.kext/Contents/MacOS/WTLWirelessBt",
+   "release": "WTLWireless 0.15.3",
+   "uuid": "38B7334E-CCD0-38C1-888C-B085D1A7561C",
+   "version": "0.15.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Bt",
+   "file": "WTLWireless-0.15.4-RELEASE.zip!WTLWireless-0.15.4/WTLWireless.kext/Contents/PlugIns/WTLWirelessBt.kext/Contents/MacOS/WTLWirelessBt",
+   "release": "WTLWireless 0.15.4",
+   "uuid": "B787AC04-26DE-3DDF-9D83-48DA58D4E67A",
+   "version": "0.15.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Bt",
+   "file": "WTLWireless-0.15.5-RELEASE.zip!WTLWireless-0.15.5/WTLWireless.kext/Contents/PlugIns/WTLWirelessBt.kext/Contents/MacOS/WTLWirelessBt",
+   "release": "WTLWireless 0.15.5",
+   "uuid": "B6CDCD3F-5A2A-3350-9FDE-C7D0B3FF2DC5",
+   "version": "0.15.5"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Native",
+   "file": "WTLWireless-0.14.0-RELEASE.zip!WTLWireless-0.14.0/WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative",
+   "release": "WTLWireless 0.14.0",
+   "uuid": "A79E392E-915B-3ABB-9F01-DD22D92BE04B",
+   "version": "0.14.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Native",
+   "file": "WTLWireless-0.15.0-RELEASE.zip!WTLWireless-0.15.0/WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative",
+   "release": "WTLWireless 0.15.0",
+   "uuid": "4F546FC9-A3FC-3060-BDDE-9D7007A6E084",
+   "version": "0.15.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Native",
+   "file": "WTLWireless-0.15.3-RELEASE.zip!WTLWireless-0.15.3/WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative",
+   "release": "WTLWireless 0.15.3",
+   "uuid": "405BBD22-4755-3F99-AAC7-8AC77D8D9E6B",
+   "version": "0.15.3"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Native",
+   "file": "WTLWireless-0.15.4-RELEASE.zip!WTLWireless-0.15.4/WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative",
+   "release": "WTLWireless 0.15.4",
+   "uuid": "4B136356-C6B3-3655-9EE1-B13728C73CBF",
+   "version": "0.15.4"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.WTLWireless.Native",
+   "file": "WTLWireless-0.15.5-RELEASE.zip!WTLWireless-0.15.5/WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative",
+   "release": "WTLWireless 0.15.5",
+   "uuid": "1DA2C8E8-D9C2-36F4-AFDA-617B48A08A36",
+   "version": "0.15.5"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.22.kext.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.22",
+   "uuid": "C2C7A05E-37EE-356F-8641-7EE8A88E2257",
+   "version": "0.0.22"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.25.kext.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.25",
+   "uuid": "4A7E4F69-5D2C-3F70-9683-C12FFE7E24AC",
+   "version": "0.0.25"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.27.kext.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.27",
+   "uuid": "242DA3B2-53FB-3872-988D-BCF4E931DD9D",
+   "version": "0.0.27"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.34.kext.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.34",
+   "uuid": "3063CBD4-09B0-3003-833A-BAA90190C8EF",
+   "version": "0.0.34"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.35.kext.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.35",
+   "uuid": "730DF5DC-A67B-3FBA-B3D6-9B1DA4EAE10B",
+   "version": "0.0.35"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.36.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.36",
+   "uuid": "1AA0A3F2-2BB3-3424-A342-CDAB8DC4A8AB",
+   "version": "0.0.36"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.38.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.38",
+   "uuid": "8F5FFF67-F005-3228-8549-1C205B8E0258",
+   "version": "0.0.38"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.45.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.45",
+   "uuid": "B57CC24F-2382-3CCF-9807-919CED410771",
+   "version": "0.0.45"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.46.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.46",
+   "uuid": "06FC5327-CEEB-3586-A915-848C0D24F306",
+   "version": "0.0.46"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.47.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.47",
+   "uuid": "DB44B562-02A2-3A0C-B238-996B05E78118",
+   "version": "0.0.47"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfx",
+   "file": "XeGfx-0.0.48.zip!XeGfx.kext/Contents/MacOS/XeGfx",
+   "release": "WTLIntelGfx v0.0.48",
+   "uuid": "B9220881-EF10-3A81-ABFF-CE95DA6A6113",
+   "version": "0.0.48"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.XeGfxIntelFB",
+   "file": "XeGfxIntelFB-0.10.zip!pkg-xeintelfb-0.10/XeGfxIntelFB.kext/Contents/MacOS/XeGfxIntelFB",
+   "release": "WTLIntelGfx xeintelfb-0.10",
+   "uuid": "D8CC9A92-E864-3C58-8E3E-7BEA7BE011EC",
+   "version": "0.10"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.legionfan",
+   "file": "LegionCpuPower-0.3.3-ci.zip!LegionCpuPower-0.3.3/LegionFan.app/Contents/MacOS/LegionFan",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "14A4457E-F367-3400-93DE-9E9B72DADF70",
+   "version": "0.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.legionfan",
+   "file": "LegionCpuPower-0.3.3.zip!LegionCpuPower-0.3.3/LegionFan.app/Contents/MacOS/LegionFan",
+   "release": "WTLLegionCpuPower 0.3.3",
+   "uuid": "14A4457E-F367-3400-93DE-9E9B72DADF70",
+   "version": "0.1.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.legionfan",
+   "file": "LegionCpuPower-0.4.1.zip!LegionFan.app/Contents/MacOS/LegionFan",
+   "release": "WTLLegionCpuPower 0.4.1",
+   "uuid": "6046B6A6-981C-3954-B3FC-21E022E17CFB",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.legionfan",
+   "file": "LegionCpuPower-0.4.2-ci.zip!LegionCpuPower-0.4.2/LegionFan.app/Contents/MacOS/LegionFan",
+   "release": "WTLLegionCpuPower 0.4.2",
+   "uuid": "6046B6A6-981C-3954-B3FC-21E022E17CFB",
+   "version": "0.3.0"
+  },
+  {
+   "arch": "x86_64",
+   "bundle_id": "org.watchthelight.legionfan",
+   "file": "LegionCpuPower-0.4.2.zip!LegionFan.app/Contents/MacOS/LegionFan",
+   "release": "WTLLegionCpuPower 0.4.2",
+   "uuid": "6046B6A6-981C-3954-B3FC-21E022E17CFB",
+   "version": "0.3.0"
+  }
+ ],
+ "format": 1
+}

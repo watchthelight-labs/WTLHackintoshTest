@@ -73,9 +73,9 @@ Options and environment:
 | `--no-ask` | no Continue / Skip dialog before probes that change the screen or play sound |
 | `guided --auto` | take a screenshot for each guided item that can be judged from a still image, mark it Review and move on; the rest become Not tested (needs a person) |
 | `set --pass A <id> <status> <note>` | record a judgement afterwards, for example after looking at the `--auto` screenshots |
-| `FT_PW` | password for the sudo probes; read from the environment, never written anywhere |
+| `FT_PW` | password for the sudo probes; read from the environment, never written anywhere, and handed only to the commands that run `SUDO` (no other probe sees it) |
 | `FT_GUARD_WAIT` | seconds the GUI, sound and pointer probes wait for the guard file before they are recorded as Skipped (default 900) |
-| `FT_GUARD_FILE` | path to a JSON file a driver rollback guard keeps while it waits for you to confirm a boot. GUI probes wait until it is gone, or has `"result": "pass"` with a `started_boot` equal to this boot (a pass left from an earlier boot does not count), so the test does not move windows around while you are supposed to be looking at the screen. Leave it unset if you have no such guard |
+| `FT_GUARD_FILE` | path to a JSON file a driver rollback guard keeps while it waits for you to confirm a boot. GUI probes wait until it is gone, or has `"result": "pass"` from this boot: the same `started_session` (`kern.bootsessionuuid`), or without that id a `started_boot` within 10 seconds of `kern.boottime` (a pass left from an earlier boot does not count), so the test does not move windows around while you are supposed to be looking at the screen. Leave it unset if you have no such guard |
 
 Probes that open apps, change the display mode or brightness, or play sound ask first (a dialog with Skip that times out to Continue after 20 s). The camera, microphone and screen recording probes trigger the usual macOS permission prompts for Terminal the first time.
 
@@ -119,6 +119,10 @@ Not tested yet: any AMD or Intel only machine, a desktop, macOS 15. The interfac
 ## How it works
 
 `probes.py` is a list of dictionaries: a shell command and a function that reads its output and returns a status, a measured value and a note. `ft.py` runs them, saves the output, and builds the tables. The Swift and Objective-C probes print one `ok`, `FAIL` or `refused` line per check, and the runner counts them. Details, including how each status is decided: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
+
+## Panic tools
+
+Two small tools in `tools/` (Python 3.9, standard library only) for kext panics: `buildid.py` says which release a loaded kext came from, by its build id (`LC_UUID`), and `panicmap.py` names the kext frames of a panic from the symbol table of the kext binary, offline, and refuses when the build id does not match. See [docs/PANIC-TOOLS.md](docs/PANIC-TOOLS.md).
 
 ## Licence
 

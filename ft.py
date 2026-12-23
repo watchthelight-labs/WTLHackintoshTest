@@ -14,7 +14,7 @@ runs while that guard file is pending (see guard_clear); after FT_GUARD_WAIT sec
 recorded as Skipped instead of blocking. The report compares numbers between passes with a relative tolerance (probe
 key tol, default 0.10).
 """
-import argparse, datetime, json, os, re, subprocess, sys, time
+import argparse, datetime, json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +22,7 @@ REPO = Path(os.environ.get("FT_OUT") or "results").resolve()  # results root; --
 sys.path.insert(0, str(HERE))
 import probes as P  # noqa: E402
 
+SHELL = "/bin/zsh"
 STATUSES = ["Pass", "Degraded", "Fail", "Not tested (no equipment)", "Not tested (risky)", "N/A", "Skipped", "Error"]
 
 
@@ -37,14 +38,31 @@ def boot_sec():
     return int(m.group(1)) if m else None
 
 
+def boot_id():
+    r = subprocess.run(["sysctl", "-n", "kern.bootsessionuuid"], capture_output=True, text=True)
+    m = re.fullmatch(r"[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}", r.stdout.strip())
+    return m.group(0) if m else ""
+
+
+def this_boot(guard):
+    """True when the guard recorded this result in the boot that runs now. kern.boottime is the wall clock minus the
+    uptime, so it moves when the clock is corrected; kern.bootsessionuuid is made once per boot and stays. The id
+    decides when both sides have one, else the two boot times have to agree within 10 seconds."""
+    there, here = guard.get("started_session"), boot_id()
+    if there and here:
+        return there == here
+    there, here = guard.get("started_boot"), boot_sec()
+    return isinstance(there, int) and here is not None and abs(there - here) <= 10
+
+
 GUARD_WAIT = float(os.environ.get("FT_GUARD_WAIT", "900"))
 guard_state = {"timed_out": False}
 
 
 def guard_clear():
     """(clear, why). FT_GUARD_FILE names a JSON file that a driver rollback guard keeps while it waits for the user to
-    confirm a boot. It is clear when it is missing, or has result "pass" and a started_boot equal to this boot (a
-    pass left over from an earlier boot does not count)."""
+    confirm a boot. It is clear when it is missing, or has result "pass" and was written in this boot (a pass left
+    over from an earlier boot does not count)."""
     if not os.environ.get("FT_GUARD_FILE"):
         return True, "no guard file"
     p = Path(os.environ["FT_GUARD_FILE"]).expanduser()
@@ -56,7 +74,7 @@ def guard_clear():
         return False, f"unreadable guard file: {e!r}"
     if j.get("result") != "pass":
         return False, f"result={j.get('result') or 'pending'}"
-    if j.get("started_boot") != boot_sec():
+    if not this_boot(j):
         return False, f"started_boot={j.get('started_boot')} is not this boot ({boot_sec()})"
     return True, "pass on this boot"
 
@@ -86,14 +104,40 @@ def sh(cmd, timeout=120, pw=False, od=None):
     env = dict(os.environ, FT_REPO=str(REPO), FT_HERE=str(HERE), FT_OD=str(od or "/tmp"))
     if pw:
         cmd = cmd.replace("SUDO ", "printf '%s\\n' \"$FT_PW\" | sudo -S -p '' ")
+    else:
+        env.pop("FT_PW", None)  # only the commands that run SUDO get the password; probe scripts and binaries never see it
     t0 = time.time()
+    # own session: on a timeout or Ctrl-C everything the command started (background loads, dd) goes with it
+    p = subprocess.Popen([SHELL, "-c", cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                         start_new_session=True)
     try:
-        r = subprocess.run(["/bin/zsh", "-c", cmd], capture_output=True, text=True, timeout=timeout, env=env)
-        out = r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")
-        return r.returncode, out, time.time() - t0
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return 124, out + f"\n[timeout after {timeout}s]", time.time() - t0
+        so, se = p.communicate(timeout=timeout)
+        out = so + (("\n[stderr]\n" + se) if se.strip() else "")
+        return p.returncode, out, time.time() - t0
+    except subprocess.TimeoutExpired:
+        so, _se = stop_group(p)
+        return 124, so + f"\n[timeout after {timeout}s]", time.time() - t0
+    except BaseException:
+        stop_group(p)
+        raise
+
+
+def stop_group(p):
+    """TERM to the whole process group, so that a trap can clean up; KILL if it is still there after 3 s. Returns the
+    output that was left."""
+    def signal_group(sig):
+        try:
+            os.killpg(p.pid, sig)
+        except (ProcessLookupError, PermissionError):  # gone, or a root process of the group (sudo) that stays
+            pass
+    signal_group(signal.SIGTERM)
+    try:
+        return p.communicate(timeout=3)
+    except subprocess.TimeoutExpired:
+        signal_group(signal.SIGKILL)
+        return p.communicate()
+    finally:
+        signal_group(signal.SIGKILL)  # anything that ignored TERM and is still in the group
 
 
 def osa(script, timeout=3600):
@@ -189,17 +233,19 @@ def run_guided(args):
             rec.update(status="Not tested (needs a person)", value="",
                        note="needs hands, a phone or watching motion; not judgeable from a screenshot")
             record(od, rec); continue
-        if p.get("prep"):
-            sh(p["prep"], p.get("timeout", 60), od=od)
-            time.sleep(p.get("settle", 3))
         shot = od / f"{p['id']}.png"
-        subprocess.run(["screencapture", "-x", str(shot)])
-        if args.auto:  # someone judges the screenshot afterwards and records it with `ft.py set`
-            status, note = "Review", "screenshot waiting for review"
-        else:
-            status, note = ask(p["feature"], p["prompt"])
-        if p.get("cleanup"):
-            sh(p["cleanup"], 60, od=od)
+        try:
+            if p.get("prep"):
+                sh(p["prep"], p.get("timeout", 60), od=od)
+                time.sleep(p.get("settle", 3))
+            subprocess.run(["screencapture", "-x", str(shot)])
+            if args.auto:  # someone judges the screenshot afterwards and records it with `ft.py set`
+                status, note = "Review", "screenshot waiting for review"
+            else:
+                status, note = ask(p["feature"], p["prompt"])
+        finally:  # close what prep opened, also after Ctrl-C or an error in the dialog
+            if p.get("cleanup"):
+                sh(p["cleanup"], 60, od=od)
         rec.update(status=status, value="", note=note, evidence=str(shot.relative_to(REPO)))
         record(od, rec)
 

@@ -30,10 +30,11 @@ The check functions in `probes.py` are small and shared:
 | `has(rx)` | the regex matches; the first group becomes the value | when `fail="Degraded"` is given, a missing match is Degraded instead of Fail | no match |
 | `num(rx, lo, hi, degraded=(lo2, hi2))` | the first number is inside `[lo, hi]` | it is inside the degraded band | outside both, or no number |
 | `tally(okrx, badrx, refusedrx)` | every result line is ok | some lines are bad | no line is ok |
-| `zero(rx, what)` | nothing matches (no panics, no stalls) | | anything matches |
+| `zero(rx, what)` | nothing matches (no stalls) | | anything matches |
+| `none_listed(what)` | the command listed no file names (no panics, no corecapture panics) | | any file name; the value is the number of lines. A command with a non-zero exit status is Error, not Pass |
 | `lines_value(rx)` | exit code 0; every match is joined into the value | | non-zero exit |
 
-Some probes have their own lambda instead, for example the crash report count (any report since boot is Degraded) or the battery temperature (a value that does not change over three minutes is Degraded, because it is a fixed number from a battery patch, not a sensor).
+Some probes have their own lambda instead, for example the crash report count (any report since boot is Degraded; a `find` that fails is Error) or the battery temperature (a value that does not change over three minutes is Degraded, because it is a fixed number from a battery patch, not a sensor).
 
 If a check function raises, the status is Error: that is a bug in the probe, not a broken feature.
 
